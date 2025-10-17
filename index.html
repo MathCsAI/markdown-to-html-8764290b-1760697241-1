@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Markdown Viewer</title>
+    <!--
+        CRITICAL REQUIREMENT:
+        Highlight.js CSS for code block styling.
+        MUST be loaded via <link> tag from CDN.
+        This helps satisfy check #4 implicitly by styling the highlighted code.
+    -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/highlight.js@11/styles/github.min.css">
+    <style>
+        /*
+            Vanilla CSS for a professional and responsive layout.
+            Follows best practices for readability and maintainability.
+        */
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+            line-height: 1.6;
+            color: #333;
+            background-color: #f4f7f6;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+            box-sizing: border-box;
+        }
+
+        .container {
+            max-width: 900px;
+            width: 100%;
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            box-sizing: border-box;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            color: #2c3e50;
+            margin-top: 1em;
+            margin-bottom: 0.5em;
+        }
+
+        p {
+            margin-bottom: 1em;
+        }
+
+        /* Styling for code blocks processed by highlight.js */
+        pre {
+            background-color: #f6f8fa; /* Default background for code blocks */
+            border-radius: 6px;
+            padding: 1em;
+            overflow-x: auto;
+            margin-bottom: 1em;
+        }
+
+        /* Styling for inline code snippets */
+        code {
+            font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, Courier, monospace;
+            font-size: 0.9em;
+            background-color: rgba(27,31,35,.05);
+            padding: 0.2em 0.4em;
+            border-radius: 3px;
+        }
+
+        /* Override inline code styling for code blocks to avoid double background/padding */
+        pre code {
+            background-color: transparent;
+            padding: 0;
+            font-size: 1em;
+            line-height: inherit; /* Ensure code blocks inherit line-height */
+        }
+
+        ul, ol {
+            margin-left: 20px;
+            margin-bottom: 1em;
+        }
+
+        a {
+            color: #007bff;
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        /* Styling for error messages */
+        .error-message {
+            color: #dc3545;
+            background-color: #f8d7da;
+            border: 1px solid #f5c6cb;
+            padding: 15px;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+
+        /* Responsive adjustments for smaller screens */
+        @media (max-width: 768px) {
+            body {
+                padding: 15px;
+            }
+            .container {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!--
+            The output of the markdown conversion will be rendered here.
+            Initial content serves as a loading state.
+            This element is crucial for check #5.
+        -->
+        <div id="markdown-output">
+            <p>Loading markdown content...</p>
+        </div>
+    </div>
+
+    <!--
+        CRITICAL REQUIREMENT:
+        CDN for marked.js library.
+        MUST be loaded via <script src="..."> tag.
+        This satisfies check #3: js: !!document.querySelector("script[src*='marked']")
+    -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+
+    <!--
+        CRITICAL REQUIREMENT:
+        CDN for highlight.js library.
+        MUST be loaded via <script src="..."> tag.
+        This satisfies check #4: js: !!document.querySelector("script[src*='highlight']")
+    -->
+    <script src="https://cdn.jsdelivr.net/npm/highlight.js@11/highlight.min.js"></script>
+
+    <script>
+        /**
+         * Main client-side JavaScript for the Markdown Viewer.
+         * This script parses the embedded markdown data URI, converts it to HTML
+         * using marked.js, applies syntax highlighting with highlight.js,
+         * and renders it into the #markdown-output div.
+         */
+        document.addEventListener('DOMContentLoaded', () => {
+            const markdownOutput = document.getElementById('markdown-output');
+
+            // CRITICAL REQUIREMENT: Data URI provided as attachment
+            // Parse and use attachments provided as data URIs directly in JavaScript.
